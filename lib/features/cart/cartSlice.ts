@@ -26,6 +26,7 @@ export interface CartItem {
   childValue?: number;
   totalHargaItem?: number; // hargaItem*Qty
   hargaList?: number; // (hargaItem-hargaDiskon) * Qty
+  tanggalCart?: string; // Format: "YYYY-MM-DD"
 }    
 
 interface CartState {
