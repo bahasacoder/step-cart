@@ -15,7 +15,7 @@ import OptionsPaket from "./OptionsPaket"
 import QuantityInput from "./QuantityInput"
 // import CartCardDialog from "./cart-card";
 import CartDialog from './CartDialog';
-import { Str_Random, formatRibuan } from "@/actions/generalFunctions"; 
+import { Str_Random, formatRibuan, getTodayDate } from "@/actions/generalFunctions"; 
 //  onValueChangeHarga={setInputHarga}
 
 interface ProductState {      
