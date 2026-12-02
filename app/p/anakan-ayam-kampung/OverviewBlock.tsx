@@ -123,7 +123,12 @@ const cartItems = useAppSelector((state: RootState) => state.cart.items);
   };
 
  const handleAddToCart = (currentProduct: any) => {
-     setIdList(Str_Random(4));
+     // 1. Generate satu ID random & tanggal hari ini agar konsisten di semua tempat
+            const newIdList = Str_Random(4);
+            const todayDate = getTodayDate();
+          
+            setIdList(newIdList);
+
       const nextProductState: ProductState = {
         productName,
         productImage,
@@ -136,6 +141,7 @@ const cartItems = useAppSelector((state: RootState) => state.cart.items);
         totalHargaItem: totalHargaItem,
           hargaList,
         idList: Str_Random(4), // Generate a new random idList for each product added to the cart
+          tanggalCart: todayDate, 
       };
 
       const newItemProduct = [...itemProduct, nextProductState];
@@ -143,7 +149,7 @@ const cartItems = useAppSelector((state: RootState) => state.cart.items);
 
       const cartProduct = {
         ...nextProductState,
-        id: Number(nextProductState.idList),
+        // id: Number(nextProductState.idList),
       } as Parameters<typeof addItemToCart>[0];
 
       console.log('handleGetItemProduct (Updated):', newItemProduct);
