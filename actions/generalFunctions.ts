@@ -34,3 +34,12 @@ export const formatIDR = (amount: number) =>
       currency: 'IDR',
       maximumFractionDigits: 0,
     }).format(amount)
+
+// Fungsi pembantu (helper) untuk mendapatkan tanggal lokal hari ini ("YYYY-MM-DD")
+export const getTodayDate = (): string => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`; // Contoh hasil hari ini: "2026-12-02"
+};
