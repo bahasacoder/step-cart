@@ -76,6 +76,7 @@ const cartItems = useAppSelector((state: RootState) => state.cart.items);
       totalHargaItem,
       hargaList,
       idList: idList,
+          tanggalCair,       
     });
 
     const handleValueFromChildQuantity = (value: number) => {
