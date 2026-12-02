@@ -30,6 +30,7 @@ interface ProductState {
           totalHargaItem: number;
           hargaList:number;
           idList: string;
+          tanggalCart: string;
         }
 
 export default function OverviewBlock() {
