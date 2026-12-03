@@ -64,20 +64,20 @@ const cartItems = useAppSelector((state: RootState) => state.cart.items);
       setHargaItemDiskon(hargaItem - hargaDiskon);
     }, [hargaItem, hargaDiskon]);
 
-    const [productState, setProductState] = useState<ProductState>({
-      productName, // Replace with actual product name
-      productImage, // Replace with actual image URL or path
-      idItem,
-      hargaItem,
-      hargaDiskon,
-      nilaiDiskon,
-      childValue,
-      quantity: childValue, // Assuming quantity is the same as childValue
-      totalHargaItem,
-      hargaList,
-      idList: idList,
-          tanggalCart,       
-    });
+          const [productState, setProductState] = useState<ProductState>({
+              productName,
+              productImage,
+              idItem,
+              hargaItem,
+              hargaDiskon,
+              nilaiDiskon,
+              childValue,
+              quantity: childValue,
+              totalHargaItem,
+              hargaList,
+              idList: idList,
+              tanggalCart: getTodayDate(), // <-- Sebelumnya error karena variabel 'tanggalCart' tidak ada
+            });
 
     const handleValueFromChildQuantity = (value: number) => {
           // (qty) => setQuantity(qty)
@@ -148,6 +148,8 @@ const cartItems = useAppSelector((state: RootState) => state.cart.items);
 
       const newItemProduct = [...itemProduct, nextProductState];
       setItemProduct(newItemProduct);
+           setProductState(nextProductState); // Sinkronkan juga state productState
+           
 
       const cartProduct = {
         ...nextProductState,
