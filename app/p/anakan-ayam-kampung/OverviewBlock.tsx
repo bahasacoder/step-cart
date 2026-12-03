@@ -147,11 +147,11 @@ const cartItems = useAppSelector((state: RootState) => state.cart.items);
       };
 
       const newItemProduct = [...itemProduct, nextProductState];
-      setItemProduct();
+      setItemProduct(newItemProduct);
            setProductState(nextProductState); // Sinkronkan juga state productState
            
 
-      const cartProduct = {newItemProduct
+      const cartProduct = {
           ...currentProduct, // Menyertakan properti asli dari Product (jika ada)
         ...nextProductState,
         // id: Number(nextProductState.idList),
