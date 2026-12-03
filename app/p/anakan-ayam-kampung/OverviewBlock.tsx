@@ -142,18 +142,20 @@ const cartItems = useAppSelector((state: RootState) => state.cart.items);
         idItem,
         totalHargaItem: totalHargaItem,
           hargaList,
-        idList: Str_Random(4), // Generate a new random idList for each product added to the cart
+        idList: newIdList, // Generate a new random idList for each product added to the cart
           tanggalCart: todayDate, 
       };
 
       const newItemProduct = [...itemProduct, nextProductState];
-      setItemProduct(newItemProduct);
+      setItemProduct();
            setProductState(nextProductState); // Sinkronkan juga state productState
            
 
-      const cartProduct = {
+      const cartProduct = {newItemProduct
+          ...currentProduct, // Menyertakan properti asli dari Product (jika ada)
         ...nextProductState,
         // id: Number(nextProductState.idList),
+          id: currentProduct?.id ?? newIdList, // Wajib ada agar lolos validasi tipe 'Product'
       } as Parameters<typeof addItemToCart>[0];
 
       console.log('handleGetItemProduct (Updated):', newItemProduct);
